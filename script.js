@@ -53,3 +53,33 @@ document.querySelectorAll('.skill-card, .project-card, .timeline-item').forEach(
     el.style.transition = 'all 0.6s ease-out';
     observer.observe(el);
 });
+// Header Scroll Effect
+const navbar = document.getElementById('navbar');
+
+window.onscroll = () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+};
+
+// Mobile Menu Toggle
+const menuToggle = document.getElementById('mobile-menu');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    
+    // Animate Hamburger to X
+    menuToggle.classList.toggle('is-active');
+    const bars = document.querySelectorAll('.bar');
+    bars[0].style.transform = navLinks.classList.contains('active') ? 'rotate(-45deg) translate(-5px, 6px)' : 'none';
+    bars[1].style.opacity = navLinks.classList.contains('active') ? '0' : '1';
+    bars[2].style.transform = navLinks.classList.contains('active') ? 'rotate(45deg) translate(-5px, -6px)' : 'none';
+});
+
+// Close mobile menu when a link is clicked
+document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+}));
