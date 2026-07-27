@@ -352,3 +352,23 @@ footer {
     .hero-image img { width: 250px; height: 250px; }
     .section { padding: 5rem 5%; }
 }
+/* --- Download Button Styling --- */
+.download-btn {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.download-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.download-btn i {
+    font-size: 1.1rem;
+}
